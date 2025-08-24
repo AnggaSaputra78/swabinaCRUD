@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio – Angga Saputra</title>
+  <meta name="description" content="Portofolio pribadi – Mahasiswa Informatika | Web Developer" />
+
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfNwpHq8C8+7qk3VvR5r4r0YzD5n5uDq3Q7Yt3h9P5G9WlH0Pq9VQ7NA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --primary:#0d3b66; /* biru tua */
+      --primary-600:#0c355c;
+      --primary-700:#092946;
+      --bg:#ffffff;
+      --muted:#f6f8fb;
+      --text:#0f172a; /* slate-900 */
+      --text-muted:#475569; /* slate-600 */
+      --border:#e5e7eb;
+      --ring:#93c5fd;
+      --shadow:0 10px 30px rgba(13,59,102,.12);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); background:var(--bg);
+    }
+
+    /* Header */
+    .header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.85); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--border)}
+    .nav{max-width:1080px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.3px; color:var(--primary)}
+    .brand i{font-size:22px}
+    .nav a{color:var(--text); text-decoration:none; font-weight:500}
+    .menu{display:flex; gap:22px; align-items:center}
+    .menu a{opacity:.9}
+    .menu a:hover{color:var(--primary)}
+    .btn{display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#fff; padding:10px 14px; border-radius:12px; border:1px solid transparent; text-decoration:none; font-weight:600; transition:transform .2s ease, box-shadow .2s ease, background .2s ease}
+    .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow); background:var(--primary-600)}
+    .btn-outline{background:#fff; color:var(--primary); border-color:var(--primary);}
+    .btn-outline:hover{background:var(--primary); color:#fff}
+
+    /* Container */
+    .container{max-width:1080px; margin:auto; padding:0 20px}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:72px 0}
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:var(--muted); color:var(--primary); font-weight:600; font-size:12px}
+    .hero h1{font-size:44px; line-height:1.15; margin:14px 0 10px}
+    .hero p{color:var(--text-muted); margin:0 0 26px}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+
+    .avatar{
+      width:180px; height:180px; border-radius:50%; overflow:hidden; border:6px solid #fff; box-shadow:var(--shadow);
+    }
+    .avatar img{width:100%; height:100%; object-fit:cover}
+    .hero-right{justify-self:end}
+    .hero-card{background:#fff; border:1px solid var(--border); border-radius:24px; padding:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:16px}
+    .tagline{font-weight:600; color:var(--primary)}
+
+    .social{display:flex; gap:12px}
+    .icon-btn{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--primary); transition:transform .2s ease, box-shadow .2s ease, background .2s}
+    .icon-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow); background:var(--muted)}
+
+    /* Section */
+    section{padding:64px 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:28px}
+    .section-title{font-size:28px; margin:0}
+    .section-sub{color:var(--text-muted); margin:0}
+
+    /* About */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+    .about-card{background:#fff; border:1px solid var(--border); border-radius:20px; padding:22px}
+    .chips{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{padding:8px 12px; border-radius:999px; border:1px solid var(--border); background:var(--muted); font-weight:600; color:var(--primary)}
+
+    /* Projects */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:#fff; border:1px solid var(--border); border-radius:18px; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, border-color .2s}
+    .card:hover{transform:translateY(-6px); box-shadow:var(--shadow); border-color:#dbeafe}
+    .card img{width:100%; height:180px; object-fit:cover}
+    .card-body{padding:16px}
+    .card-title{margin:0 0 8px; font-size:18px}
+    .card-actions{display:flex; justify-content:space-between; align-items:center}
+
+    /* Skills */
+    .skills{display:flex; flex-wrap:wrap; gap:12px}
+    .skill{display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--border); border-radius:12px; background:#fff}
+
+    /* Contact */
+    .contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:24px}
+    form{display:grid; gap:14px}
+    .input{display:flex; flex-direction:column; gap:8px}
+    label{font-weight:600}
+    input, textarea{padding:12px 14px; border-radius:12px; border:1px solid var(--border); font:inherit; background:#fff; outline:none; transition:border-color .2s, box-shadow .2s}
+    input:focus, textarea:focus{border-color:#bfdbfe; box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+    textarea{min-height:140px; resize:vertical}
+    .alert{display:none; padding:12px 14px; border-radius:12px; border:1px solid #bbf7d0; background:#ecfccb; color:#065f46; font-weight:600}
+
+    /* Footer */
+    footer{margin-top:32px; border-top:1px solid var(--border); background:#fff}
+    .foot{max-width:1080px; margin:auto; padding:22px 20px; display:flex; gap:16px; justify-content:space-between; align-items:center; flex-wrap:wrap}
+    .foot .social{gap:10px}
+    .foot small{color:var(--text-muted)}
+
+    /* Utilities */
+    .muted{color:var(--text-muted)}
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr; padding:52px 0}
+      .hero-right{justify-self:stretch}
+    }
+    @media (max-width: 820px){
+      .about{grid-template-columns:1fr}
+      .contact-wrap{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header / Nav -->
+  <header class="header">
+    <nav class="nav container">
+      <div class="brand"><i class="fa-solid fa-code"></i> <span>Angga Saputra</span></div>
+      <div class="menu">
+        <a href="#about">Tentang</a>
+        <a href="#projects">Proyek</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Kontak</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-paper-plane"></i> Hire Me</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="container hero" id="home">
+    <div>
+      <span class="badge reveal"><i class="fa-solid fa-circle-check"></i> Available for Internship</span>
+      <h1 class="reveal" style="transition-delay:.05s">Halo, saya <span style="color:var(--primary)">Angga Saputra</span></h1>
+      <p class="tagline reveal" style="transition-delay:.1s">Mahasiswa Informatika | Web Developer</p>
+      <p class="reveal" style="transition-delay:.15s">Saya membangun website yang cepat, bersih, dan responsif. Fokus pada <strong>HTML, CSS, JavaScript</strong> serta backend <strong>PHP & MySQL</strong> (CodeIgniter).</p>
+      <div class="hero-cta reveal" style="transition-delay:.2s">
+        <a href="#projects" class="btn"><i class="fa-solid fa-briefcase"></i> Lihat Proyek</a>
+        <a href="#contact" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Kontak</a>
+      </div>
+      <div class="social reveal" style="margin-top:18px; transition-delay:.25s">
+        <a class="icon-btn" href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a class="icon-btn" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a class="icon-btn" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-right reveal" style="transition-delay:.15s">
+      <div class="hero-card">
+        <div class="avatar">
+          <!-- Ganti dengan foto profil Anda -->
+          <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=720&auto=format&fit=crop" alt="Foto Profil" />
+        </div>
+        <div style="text-align:center">
+          <div style="font-weight:700; font-size:20px">Angga Saputra</div>
+          <div class="muted">Web Developer</div>
+        </div>
+        <div class="chips">
+          <span class="chip"><i class="fa-solid fa-bolt"></i> Clean Code</span>
+          <span class="chip"><i class="fa-solid fa-gauge-high"></i> Fast</span>
+          <span class="chip"><i class="fa-solid fa-mobile-screen"></i> Responsive</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="container" id="about">
+    <div class="section-head">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">Ringkas, jelas, profesional.</p>
+    </div>
+
+    <div class="about">
+      <div class="about-card reveal">
+        <h3 style="margin-top:0">Siapa saya?</h3>
+        <p>Saya adalah mahasiswa Teknik Informatika yang fokus pada pengembangan web. Saya senang membangun antarmuka yang minimalis namun kuat, dengan perhatian pada <em>performance</em> dan aksesibilitas.</p>
+        <ul>
+          <li><strong>Fokus:</strong> Frontend (HTML, CSS, JS) & Backend (PHP, MySQL)</li>
+          <li><strong>Minat:</strong> Sistem informasi, portofolio, dashboard admin, dan CRUD.</li>
+          <li><strong>Lokasi:</strong> Tuban, Jawa Timur</li>
+        </ul>
+      </div>
+      <div class="about-card reveal" style="transition-delay:.05s">
+        <h3 style="margin-top:0">Pendidikan</h3>
+        <ul>
+          <li><strong>S1 – Teknik Informatika</strong><br /><span class="muted">Universitas PGRI Ronggolawe (UNIROW)</span></li>
+        </ul>
+        <h3>Skill Utama</h3>
+        <div class="chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">PHP</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">CodeIgniter</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="container" id="projects">
+    <div class="section-head">
+      <h2 class="section-title">Portfolio / Projects</h2>
+      <p class="section-sub">Beberapa karya terbaru saya.</p>
+    </div>
+
+    <div class="grid">
+      <!-- Project 1 -->
+      <article class="card reveal">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Project thumbnail" />
+        <div class="card-body">
+          <h3 class="card-title">Sistem Informasi Warga Desa</h3>
+          <p class="muted">Web CRUD pendataan warga dengan PHP & MySQL (CI 3).</p>
+          <div class="card-actions">
+            <span class="muted"><i class="fa-regular fa-clock"></i> 2025</span>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card reveal" style="transition-delay:.03s">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Project thumbnail" />
+        <div class="card-body">
+          <h3 class="card-title">Dashboard Admin UMKM</h3>
+          <p class="muted">Dashboard responsif untuk monitoring penjualan harian.</p>
+          <div class="card-actions">
+            <span class="muted"><i class="fa-regular fa-clock"></i> 2024</span>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card reveal" style="transition-delay:.06s">
+        <img src="https://images.unsplash.com/photo-1518773553398-650c184e0bb3?q=80&w=1200&auto=format&fit=crop" alt="Project thumbnail" />
+        <div class="card-body">
+          <h3 class="card-title">Landing Page Portofolio</h3>
+          <p class="muted">Landing page minimalis dengan animasi hover halus.</p>
+          <div class="card-actions">
+            <span class="muted"><i class="fa-regular fa-clock"></i> 2024</span>
+            <a class="btn" href="#" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tambahkan hingga 6 project sesuai kebutuhan -->
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="container" id="skills">
+    <div class="section-head">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Teknologi yang sering saya pakai.</p>
+    </div>
+
+    <div class="skills">
+      <div class="skill reveal"><i class="fa-brands fa-html5"></i> HTML</div>
+      <div class="skill reveal" style="transition-delay:.03s"><i class="fa-brands fa-css3-alt"></i> CSS</div>
+      <div class="skill reveal" style="transition-delay:.06s"><i class="fa-brands fa-js"></i> JavaScript</div>
+      <div class="skill reveal" style="transition-delay:.09s"><i class="fa-brands fa-php"></i> PHP</div>
+      <div class="skill reveal" style="transition-delay:.12s"><i class="fa-solid fa-database"></i> MySQL</div>
+      <div class="skill reveal" style="transition-delay:.15s"><i class="fa-solid fa-code"></i> CodeIgniter</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="container" id="contact">
+    <div class="section-head">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Tertarik kerja sama? Kirim pesan di sini.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="about-card reveal">
+        <h3 style="margin-top:0">Informasi Kontak</h3>
+        <p class="muted">Silakan kirim pesan melalui form di samping. Saya akan membalas secepatnya.</p>
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:8px">
+          <li><i class="fa-regular fa-envelope"></i> <a href="mailto:emailanda@example.com">emailanda@example.com</a></li>
+          <li><i class="fa-brands fa-linkedin"></i> <a href="#" target="_blank" rel="noopener">linkedin.com/in/username</a></li>
+          <li><i class="fa-brands fa-github"></i> <a href="#" target="_blank" rel="noopener">github.com/username</a></li>
+        </ul>
+      </div>
+
+      <div class="about-card reveal" style="transition-delay:.05s">
+        <form id="contactForm" novalidate>
+          <div class="alert" id="formAlert"><i class="fa-solid fa-circle-check"></i> Pesan berhasil dikirim (demo). Terima kasih!</div>
+          <div class="input">
+            <label for="name">Nama</label>
+            <input id="name" name="name" type="text" placeholder="Nama lengkap" required />
+          </div>
+          <div class="input">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="nama@email.com" required />
+          </div>
+          <div class="input">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" placeholder="Tulis pesan Anda..." required></textarea>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+            <button type="submit" class="btn"><i class="fa-regular fa-paper-plane"></i> Kirim Pesan</button>
+            <button type="reset" class="btn btn-outline"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+          </div>
+          <p class="muted" style="margin:10px 0 0; font-size:12px">*Form ini bersifat demo. Untuk produksi, hubungkan ke backend (PHP) atau layanan Form backend.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="foot">
+      <small>© <span id="year"></span> Angga Saputra. All rights reserved.</small>
+      <div class="social">
+        <a class="icon-btn" href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a class="icon-btn" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a class="icon-btn" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun dinamis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll reveal sederhana dengan IntersectionObserver
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      })
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // Validasi form + demo submit
+    const form = document.getElementById('contactForm');
+    const alertBox = document.getElementById('formAlert');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      if(!name || !email || !message){
+        alert('Harap lengkapi semua field.');
+        return;
+      }
+      // Email sederhana check
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!ok){
+        alert('Format email tidak valid.');
+        return;
+      }
+
+      // Demo sukses
+      alertBox.style.display = 'block';
+      form.reset();
+    });
+
+    // Smooth close alert on click
+    alertBox?.addEventListener('click', ()=> alertBox.style.display = 'none');
+
+    // Mobile nav (opsional sederhana)
+    // Tambahkan sendiri jika ingin burger menu.
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* style.css - Tema modern profesional (navy, putih, abu-abu) */
+:root{
+  --navy:#0f2147;
+  --navy-2:#163463;
+  --gray:#f1f3f5;
+  --text:#1c1f24;
+  --white:#fff;
+  --green:#2fb380;
+  --red:#e14d4d;
+  --shadow: 0 8px 24px rgba(10,22,50,.08);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;color:var(--text);background:#fafbfc}
+
+.topbar{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--white);padding:28px 16px;text-align:center;box-shadow:var(--shadow)}
+.topbar h1{margin:0;font-size:26px;letter-spacing:.3px}
+.subtitle{margin-top:6px;opacity:.9}
+
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+
+.alert{padding:12px 16px;border-radius:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);animation:slideIn .25s ease}
+.alert-success{background:#e9fbf3;border:1px solid #b6f0d5;color:#0f6f4f}
+.alert-error{background:#ffecec;border:1px solid #ffcdcd;color:#a12626}
+.alert-close{border:none;background:transparent;font-size:20px;cursor:pointer;color:inherit}
+
+.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:12px 0}
+#searchInput{padding:10px 12px;border:1px solid #d7dce1;border-radius:12px;width:260px;outline:none}
+#searchInput:focus{border-color:var(--navy)}
+
+.btn{border:none;padding:10px 14px;border-radius:12px;background:#e9edf3;color:#0f2147;cursor:pointer;transition:transform .05s ease, box-shadow .2s ease;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--navy);color:var(--white)}
+.btn-primary:hover{box-shadow:0 8px 20px rgba(10,22,50,.2)}
+.btn-secondary{background:#e7efff;color:#0f2147}
+.btn-danger{background:var(--red);color:var(--white)}
+.btn-sm{padding:6px 10px;border-radius:10px}
+
+.table-wrapper{background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:auto}
+table{width:100%;border-collapse:collapse}
+thead th{position:sticky;top:0;background:#f5f7fb;padding:12px;border-bottom:1px solid #e4e9f0;text-align:left;font-weight:600}
+tbody td{padding:12px;border-bottom:1px solid #f0f3f7}
+tbody tr:hover{background:#fafcff}
+.actions{display:flex;gap:8px}
+.sortable{cursor:pointer}
+.sortable::after{content:" ⇅";opacity:.4;font-weight:400}
+
+.pagination{display:flex;gap:6px;justify-content:center;align-items:center;margin:16px 0;flex-wrap:wrap}
+.pagination button{padding:8px 12px;border-radius:10px;border:1px solid #d7dce1;background:#fff;cursor:pointer}
+.pagination button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.modal{position:fixed;inset:0;background:rgba(15,33,71,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex;animation:fadeIn .15s ease}
+.modal-content{background:#fff;border-radius:18px;max-width:720px;width:100%;box-shadow:var(--shadow);overflow:hidden}
+.modal-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f5f7fb;border-bottom:1px solid #e4e9f0}
+.modal-close{border:none;background:transparent;font-size:22px;cursor:pointer;color:#475569}
+
+.form{padding:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid label span{display:block;margin-bottom:6px;font-weight:600}
+.form-grid input{width:100%;padding:10px;border:1px solid #d7dce1;border-radius:12px;outline:none}
+.form-grid input:focus{border-color:var(--navy)}
+.error{color:#d62d2d;font-size:12px;height:14px;display:block;margin-top:4px}
+
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+
+.footer{text-align:center;color:#6b7280;margin:24px 0 40px}
+
+@media (max-width: 660px){
+  .form-grid{grid-template-columns:1fr}
+  #searchInput{width:100%}
+}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{transform:translateY(-4px);opacity:.9}to{transform:translateY(0);opacity:1}}
